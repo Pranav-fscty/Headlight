@@ -1,0 +1,10 @@
+{
+  "id": "fact",
+  "title": "Where is the Louvre?",
+  "prompt": "The Louvre is a museum in",
+  "answer": " Paris",
+  "rival": " London",
+  "source": null,
+  "groups": [],
+  "show": []
+}

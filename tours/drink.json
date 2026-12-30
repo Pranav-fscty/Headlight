@@ -1,0 +1,90 @@
+{
+  "id": "drink",
+  "title": "Who gets the drink?",
+  "prompt": "When Mary and John went to the store, John gave a drink to",
+  "answer": " Mary",
+  "rival": " John",
+  "source": {
+    "label": "Wang et al. 2022",
+    "url": "https://arxiv.org/abs/2211.00593"
+  },
+  "groups": [
+    {
+      "id": "previous-token",
+      "name": "Previous-word heads",
+      "heads": [
+        "2.2",
+        "4.11"
+      ],
+      "job": "Note which word came before"
+    },
+    {
+      "id": "duplicate-token",
+      "name": "Same-word heads",
+      "heads": [
+        "0.1",
+        "3.0"
+      ],
+      "job": "Notice that John appears twice"
+    },
+    {
+      "id": "induction",
+      "name": "Induction heads",
+      "heads": [
+        "5.5",
+        "6.9"
+      ],
+      "job": "Double-check the repeat"
+    },
+    {
+      "id": "s-inhibition",
+      "name": "S-inhibition heads",
+      "heads": [
+        "7.3",
+        "7.9",
+        "8.6",
+        "8.10"
+      ],
+      "job": "Rule out John"
+    },
+    {
+      "id": "name-movers",
+      "name": "Name movers",
+      "heads": [
+        "9.6",
+        "9.9",
+        "10.0"
+      ],
+      "job": "Copy Mary to the end"
+    },
+    {
+      "id": "negative-name-movers",
+      "name": "Negative movers",
+      "heads": [
+        "10.7",
+        "11.10"
+      ],
+      "job": "Hold Mary back"
+    },
+    {
+      "id": "backup-name-movers",
+      "name": "Backup movers",
+      "heads": [
+        "9.0",
+        "9.7",
+        "10.1",
+        "10.2",
+        "10.6",
+        "10.10",
+        "11.2",
+        "11.9"
+      ],
+      "job": "Step in when the copiers are off"
+    }
+  ],
+  "show": [
+    "9.6",
+    "9.9",
+    "10.0"
+  ]
+}

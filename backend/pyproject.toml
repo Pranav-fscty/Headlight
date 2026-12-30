@@ -1,0 +1,67 @@
+[project]
+name = "headlight-app"
+version = "0.2.0"
+description = "Look inside small open-source language models while they run."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.168",
+    "httpx2>=2",
+    "huggingface-hub>=2.8",
+    "psutil>=7",
+    "pydantic-settings>=2.10",
+    "transformer-lens>=4.5,<5",
+    "transformers>=5.9,<5.24",
+    "uvicorn[standard]>=0.58",
+]
+
+[project.optional-dependencies]
+cpu = ["torch>=2.11"]
+cu132 = ["torch>=2.11"]
+
+[dependency-groups]
+dev = ["httpx>=0.28", "pyright>=1.1.414", "pytest>=9.2", "ruff>=0.17"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/headlight"]
+
+[tool.uv]
+conflicts = [[{ extra = "cpu" }, { extra = "cu132" }]]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cu132", extra = "cu132" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["weights: needs the real GPT-2 weights (downloads about 550 MB the first time)"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"

@@ -1,0 +1,10 @@
+{
+  "id": "repeat",
+  "title": "Where did the cat sit?",
+  "prompt": "The cat sat on the mat. The cat sat on the",
+  "answer": " mat",
+  "rival": " floor",
+  "source": null,
+  "groups": [],
+  "show": []
+}

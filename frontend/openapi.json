@@ -1,0 +1,1236 @@
+{
+  "components": {
+    "schemas": {
+      "AttentionRequest": {
+        "properties": {
+          "layer": {
+            "minimum": 0.0,
+            "title": "Layer",
+            "type": "integer"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "off": {
+            "default": [],
+            "items": {
+              "pattern": "^\\d{1,3}\\.\\d{1,3}$",
+              "type": "string"
+            },
+            "maxItems": 2000,
+            "title": "Off",
+            "type": "array"
+          },
+          "text": {
+            "maxLength": 400,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "model",
+          "text",
+          "layer"
+        ],
+        "title": "AttentionRequest",
+        "type": "object"
+      },
+      "AttentionResult": {
+        "properties": {
+          "copies": {
+            "items": {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "title": "Copies",
+            "type": "array"
+          },
+          "looks": {
+            "items": {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "title": "Looks",
+            "type": "array"
+          }
+        },
+        "required": [
+          "looks",
+          "copies"
+        ],
+        "title": "AttentionResult",
+        "type": "object"
+      },
+      "BitsResult": {
+        "properties": {
+          "answer": {
+            "title": "Answer",
+            "type": "string"
+          },
+          "levels": {
+            "items": {
+              "$ref": "#/components/schemas/Rounded"
+            },
+            "title": "Levels",
+            "type": "array"
+          },
+          "places": {
+            "title": "Places",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "answer",
+          "places",
+          "levels"
+        ],
+        "title": "BitsResult",
+        "type": "object"
+      },
+      "CacheRequest": {
+        "properties": {
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 400,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "model",
+          "text"
+        ],
+        "title": "CacheRequest",
+        "type": "object"
+      },
+      "CacheResult": {
+        "properties": {
+          "cache_bytes": {
+            "title": "Cache Bytes",
+            "type": "integer"
+          },
+          "same": {
+            "title": "Same",
+            "type": "boolean"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "with_cache": {
+            "$ref": "#/components/schemas/CacheWay"
+          },
+          "without": {
+            "$ref": "#/components/schemas/CacheWay"
+          }
+        },
+        "required": [
+          "text",
+          "same",
+          "without",
+          "with_cache",
+          "cache_bytes"
+        ],
+        "title": "CacheResult",
+        "type": "object"
+      },
+      "CacheWay": {
+        "properties": {
+          "read": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Read",
+            "type": "array"
+          },
+          "seconds": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Seconds",
+            "type": "array"
+          }
+        },
+        "required": [
+          "seconds",
+          "read"
+        ],
+        "title": "CacheWay",
+        "type": "object"
+      },
+      "CompareRequest": {
+        "properties": {
+          "models": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Models",
+            "type": "array"
+          },
+          "text": {
+            "maxLength": 400,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "models",
+          "text"
+        ],
+        "title": "CompareRequest",
+        "type": "object"
+      },
+      "CompareResult": {
+        "properties": {
+          "chances": {
+            "items": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            "title": "Chances",
+            "type": "array"
+          },
+          "next": {
+            "items": {
+              "$ref": "#/components/schemas/NextWord"
+            },
+            "title": "Next",
+            "type": "array"
+          },
+          "says": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Says",
+            "type": "array"
+          },
+          "words": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Words",
+            "type": "array"
+          }
+        },
+        "required": [
+          "says",
+          "next",
+          "words",
+          "chances"
+        ],
+        "title": "CompareResult",
+        "type": "object"
+      },
+      "DraftRequest": {
+        "properties": {
+          "ahead": {
+            "default": 4,
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Ahead",
+            "type": "integer"
+          },
+          "draft": {
+            "title": "Draft",
+            "type": "string"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 400,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "model",
+          "text",
+          "draft"
+        ],
+        "title": "DraftRequest",
+        "type": "object"
+      },
+      "DraftResult": {
+        "properties": {
+          "length": {
+            "title": "Length",
+            "type": "integer"
+          },
+          "rounds": {
+            "items": {
+              "$ref": "#/components/schemas/DraftRound"
+            },
+            "title": "Rounds",
+            "type": "array"
+          },
+          "same": {
+            "title": "Same",
+            "type": "boolean"
+          },
+          "seconds_alone": {
+            "title": "Seconds Alone",
+            "type": "number"
+          },
+          "seconds_together": {
+            "title": "Seconds Together",
+            "type": "number"
+          }
+        },
+        "required": [
+          "length",
+          "rounds",
+          "same",
+          "seconds_alone",
+          "seconds_together"
+        ],
+        "title": "DraftResult",
+        "type": "object"
+      },
+      "DraftRound": {
+        "properties": {
+          "guesses": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Guesses",
+            "type": "array"
+          },
+          "kept": {
+            "title": "Kept",
+            "type": "integer"
+          },
+          "own": {
+            "title": "Own",
+            "type": "string"
+          }
+        },
+        "required": [
+          "guesses",
+          "kept",
+          "own"
+        ],
+        "title": "DraftRound",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HeadsRequest": {
+        "properties": {
+          "answer": {
+            "title": "Answer",
+            "type": "integer"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "off": {
+            "default": [],
+            "items": {
+              "pattern": "^\\d{1,3}\\.\\d{1,3}$",
+              "type": "string"
+            },
+            "maxItems": 2000,
+            "title": "Off",
+            "type": "array"
+          },
+          "show": {
+            "default": [],
+            "items": {
+              "pattern": "^\\d{1,3}\\.\\d{1,3}$",
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Show",
+            "type": "array"
+          },
+          "text": {
+            "maxLength": 400,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "model",
+          "text",
+          "answer"
+        ],
+        "title": "HeadsRequest",
+        "type": "object"
+      },
+      "HeadsResult": {
+        "properties": {
+          "base": {
+            "title": "Base",
+            "type": "number"
+          },
+          "change": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "title": "Change",
+            "type": "array"
+          },
+          "reads": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "title": "Reads",
+            "type": "array"
+          },
+          "stations": {
+            "items": {
+              "$ref": "#/components/schemas/Station"
+            },
+            "title": "Stations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "base",
+          "change",
+          "reads",
+          "stations"
+        ],
+        "title": "HeadsResult",
+        "type": "object"
+      },
+      "Health": {
+        "properties": {
+          "default_model": {
+            "title": "Default Model",
+            "type": "string"
+          },
+          "device": {
+            "title": "Device",
+            "type": "string"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "loading": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Loading"
+          },
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/ModelInfo"
+            },
+            "title": "Models",
+            "type": "array"
+          }
+        },
+        "required": [
+          "device",
+          "default_model",
+          "models",
+          "loading",
+          "error"
+        ],
+        "title": "Health",
+        "type": "object"
+      },
+      "LoadRequest": {
+        "properties": {
+          "names": {
+            "items": {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "title": "Names",
+            "type": "array"
+          }
+        },
+        "required": [
+          "names"
+        ],
+        "title": "LoadRequest",
+        "type": "object"
+      },
+      "LoadStarted": {
+        "properties": {
+          "health": {
+            "$ref": "#/components/schemas/Health"
+          },
+          "names": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Names",
+            "type": "array"
+          }
+        },
+        "required": [
+          "names",
+          "health"
+        ],
+        "title": "LoadStarted",
+        "type": "object"
+      },
+      "ModelInfo": {
+        "properties": {
+          "heads": {
+            "title": "Heads",
+            "type": "integer"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "layers": {
+            "title": "Layers",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "parameters": {
+            "title": "Parameters",
+            "type": "integer"
+          },
+          "vocabulary": {
+            "title": "Vocabulary",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "label",
+          "layers",
+          "heads",
+          "vocabulary",
+          "parameters"
+        ],
+        "title": "ModelInfo",
+        "type": "object"
+      },
+      "NextWord": {
+        "properties": {
+          "layers": {
+            "items": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "number"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Layers",
+            "type": "array"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "layers"
+        ],
+        "title": "NextWord",
+        "type": "object"
+      },
+      "Rounded": {
+        "properties": {
+          "agrees": {
+            "title": "Agrees",
+            "type": "number"
+          },
+          "answer": {
+            "title": "Answer",
+            "type": "number"
+          },
+          "bits": {
+            "title": "Bits",
+            "type": "integer"
+          },
+          "bytes": {
+            "title": "Bytes",
+            "type": "integer"
+          },
+          "says": {
+            "title": "Says",
+            "type": "string"
+          },
+          "says_chance": {
+            "title": "Says Chance",
+            "type": "number"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "bits",
+          "bytes",
+          "agrees",
+          "answer",
+          "says",
+          "says_chance",
+          "text"
+        ],
+        "title": "Rounded",
+        "type": "object"
+      },
+      "RunRequest": {
+        "properties": {
+          "answer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "off": {
+            "default": [],
+            "items": {
+              "pattern": "^\\d{1,3}\\.\\d{1,3}$",
+              "type": "string"
+            },
+            "maxItems": 2000,
+            "title": "Off",
+            "type": "array"
+          },
+          "rival": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rival"
+          },
+          "text": {
+            "maxLength": 400,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "model",
+          "text"
+        ],
+        "title": "RunRequest",
+        "type": "object"
+      },
+      "RunResult": {
+        "properties": {
+          "answer": {
+            "$ref": "#/components/schemas/WordChange"
+          },
+          "guesses": {
+            "items": {
+              "items": {
+                "$ref": "#/components/schemas/Word"
+              },
+              "type": "array"
+            },
+            "title": "Guesses",
+            "type": "array"
+          },
+          "mlp_share": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "title": "Mlp Share",
+            "type": "array"
+          },
+          "next": {
+            "items": {
+              "$ref": "#/components/schemas/Word"
+            },
+            "title": "Next",
+            "type": "array"
+          },
+          "next_before": {
+            "items": {
+              "$ref": "#/components/schemas/Word"
+            },
+            "title": "Next Before",
+            "type": "array"
+          },
+          "off": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Off",
+            "type": "array"
+          },
+          "rival": {
+            "$ref": "#/components/schemas/WordChange"
+          },
+          "tokens": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tokens",
+            "type": "array"
+          }
+        },
+        "required": [
+          "tokens",
+          "off",
+          "answer",
+          "rival",
+          "next",
+          "next_before",
+          "guesses",
+          "mlp_share"
+        ],
+        "title": "RunResult",
+        "type": "object"
+      },
+      "Station": {
+        "properties": {
+          "change": {
+            "title": "Change",
+            "type": "number"
+          },
+          "from_word": {
+            "title": "From Word",
+            "type": "integer"
+          },
+          "head": {
+            "title": "Head",
+            "type": "string"
+          },
+          "share": {
+            "title": "Share",
+            "type": "number"
+          },
+          "to_word": {
+            "title": "To Word",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "head",
+          "change",
+          "to_word",
+          "from_word",
+          "share"
+        ],
+        "title": "Station",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "Word": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "p": {
+            "title": "P",
+            "type": "number"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "p"
+        ],
+        "title": "Word",
+        "type": "object"
+      },
+      "WordChange": {
+        "properties": {
+          "after": {
+            "title": "After",
+            "type": "number"
+          },
+          "before": {
+            "title": "Before",
+            "type": "number"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "layers": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Layers",
+            "type": "array"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "before",
+          "after",
+          "layers"
+        ],
+        "title": "WordChange",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "Headlight",
+    "version": "0.2.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/attention": {
+      "post": {
+        "description": "Where the heads of one layer look.",
+        "operationId": "attention_api_attention_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttentionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttentionResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Attention"
+      }
+    },
+    "/api/compare": {
+      "post": {
+        "description": "The same sentence on two models. Every head is on.",
+        "operationId": "compare_api_compare_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompareRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompareResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Compare"
+      }
+    },
+    "/api/heads": {
+      "post": {
+        "description": "How much each head matters for the answer. Seconds for a small model, longer for others.",
+        "operationId": "heads_api_heads_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HeadsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeadsResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Heads"
+      }
+    },
+    "/api/health": {
+      "get": {
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health"
+      }
+    },
+    "/api/model": {
+      "post": {
+        "description": "Start loading one or two models. /health tells how it goes.",
+        "operationId": "model_api_model_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoadRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoadStarted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Model"
+      }
+    },
+    "/api/run": {
+      "post": {
+        "description": "What the model says next, and what it would have said after every layer.",
+        "operationId": "run_api_run_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Run"
+      }
+    },
+    "/api/speed/bits": {
+      "post": {
+        "description": "Ask the same question with the weights rounded to fewer and fewer bits.",
+        "operationId": "speed_bits_api_speed_bits_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CacheRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BitsResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Speed Bits"
+      }
+    },
+    "/api/speed/cache": {
+      "post": {
+        "description": "Write the same text with and without a cache, and time every piece.",
+        "operationId": "speed_cache_api_speed_cache_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CacheRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CacheResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Speed Cache"
+      }
+    },
+    "/api/speed/draft": {
+      "post": {
+        "description": "Let a small model guess ahead while the big one checks.",
+        "operationId": "speed_draft_api_speed_draft_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DraftRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DraftResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Speed Draft"
+      }
+    }
+  }
+}

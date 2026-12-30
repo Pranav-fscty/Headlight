@@ -1,0 +1,24 @@
+@import "tailwindcss";
+/* Without this, a build reads the last build and keeps its classes. */
+@source not "../dist";
+
+@theme {
+  --font-layers: "IBM Plex Sans Condensed", system-ui, sans-serif;
+  --font-layers-mono: "IBM Plex Mono", monospace;
+
+  /* Information on the move, on every screen. */
+  --color-signal: #08705a;
+
+  /* The two models of a comparison. Not used for anything else. */
+  --color-first: #a78bfa;
+  --color-second: #d9b300;
+
+  --color-layers-ground: #0b0d11;
+  --color-layers-text: #e8ecf2;
+  --color-layers-answer: #ffb454;
+}
+
+body {
+  background: var(--color-layers-ground);
+  color-scheme: dark;
+}

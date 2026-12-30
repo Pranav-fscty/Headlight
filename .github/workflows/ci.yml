@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/huggingface
+          key: gpt2-weights
+      - run: uv sync --locked --extra cpu
+      - run: uv run --no-sync ruff check . ../start.py
+      - run: uv run --no-sync ruff format --check . ../start.py
+      - run: uv run --no-sync pyright
+      - run: uv run --no-sync pytest
+      - name: The frontend's copy of the API schema is current
+        run: |
+          uv run --no-sync python -m headlight.openapi > ../frontend/openapi.json
+          git diff --exit-code ../frontend/openapi.json
+
+  start:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: One command starts the app
+        shell: bash
+        run: |
+          uv run start.py &
+          for _ in $(seq 120); do
+            if curl -sf http://localhost:8000/api/health && curl -sf http://localhost:8000/ | grep -q 'id="root"'; then
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - name: The built app in the repository is current
+        run: |
+          git add --all dist
+          git diff --cached --exit-code --stat dist
+      - name: The generated API types are current
+        run: |
+          npm run types
+          git diff --exit-code src/api/schema.d.ts
